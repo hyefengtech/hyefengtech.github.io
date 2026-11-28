@@ -3,37 +3,46 @@ layout: default
 ---
 
 <style>
-/* Ingenious Vision journal homepage — scoped styles, no theme files changed */
+/* Ingenious Vision journal homepage — scoped styles */
 .brand-home { max-width: 720px; margin: 0 auto; padding: 14px 0 48px; color: #302e3c; }
 .brand-home a { color: inherit; text-decoration: none; }
 .brand-home a:hover, .brand-home a:focus-visible { color: #7965bd; }
+
 .brand-home__hero { padding: 32px 0 42px; }
 .brand-home__eyebrow { display: block; margin-bottom: 17px; color: #7965bd; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .brand-home__hero h1 { margin: 0 0 20px; font-size: clamp(29px, 5.5vw, 45px); line-height: 1.35; letter-spacing: -.045em; font-weight: 750; }
 .brand-home__hero p { margin: 0; color: #625d70; font-size: 16px; line-height: 1.9; }
 .brand-home__hero-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
 .brand-home__hero-links a { display: inline-block; padding: 10px 16px; border: 1px solid #e8e3f0; border-radius: 0; background: #faf9ff; color: #6653a8; font-size: 14px; font-weight: 650; }
+
 .brand-home__section { padding: 28px 0 33px; border-top: 1px solid #e8e3f0; }
 .brand-home__section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 19px; }
 .brand-home__section h2 { margin: 0; font-size: 21px; font-weight: 750; letter-spacing: -.035em; }
 .brand-home__hint { color: #8a8494; font-size: 13px; }
+
 .brand-home__activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .brand-home__activity { display: block; min-height: 108px; padding: 19px; border: 1px solid #e8e3f0; border-radius: 0; background: #faf9ff; border-left: 3px solid #a797d3; transition: border-color .2s ease, background .2s ease; }
 .brand-home__activity:hover { border-color: #b7a8dc; background: #f4f0fc; }
 .brand-home__activity strong { display: block; margin-bottom: 9px; font-size: 16px; }
 .brand-home__activity span { display: block; color: #716c7d; font-size: 13px; line-height: 1.65; }
+
 .brand-home__post-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .brand-home__featured .brand-home__post-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .brand-home__post-list li { min-width: 0; padding: 20px; border: 1px solid #e8e3f0; border-radius: 0; background: #fffefb; border-left: 3px solid #b7a8dc; box-shadow: 3px 3px 0 #eee9f5; transition: background .2s ease, border-color .2s ease; }
 .brand-home__post-list li:hover { border-color: #a797d3; background: #faf8ff; }
-
 .brand-home__post-list li::before { content: "NOTE /"; display: block; margin-bottom: 13px; color: #9a89c4; font-size: 10px; font-weight: 750; letter-spacing: .13em; }
-.brand-home__post-list a { display: block; font-size: 16px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
-.brand-home__featured .brand-home__post-list li::before { content: "NOTE /"; display: block; margin-bottom: 13px; color: #9a89c4; font-size: 10px; font-weight: 750; letter-spacing: .13em; }
-.brand-home__post-list a { font-size: 15px; }
+
+.brand-home__post-title { margin: 0; padding: 0; font-size: 15px; font-weight: 700; line-height: 1.55; letter-spacing: normal; }
+.brand-home__post-list a { display: block; font-size: 15px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
 .brand-home__post-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; margin-top: 13px; color: #8a8494; font-size: 12px; }
 .brand-home__post-excerpt { margin: 12px 0 0; color: #716c7d; font-size: 13px; line-height: 1.75; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
-/* Editorial topic index — two columns on desktop, one on mobile */
+
+/* Archive link */
+.brand-home__archive { margin-top: 24px; }
+.brand-home__archive a { display: inline-block; padding: 10px 16px; border: 1px solid #e8e3f0; background: #faf9ff; color: #6653a8; font-size: 14px; font-weight: 650; }
+.brand-home__archive a:hover { background: #f4f0fc; }
+
+/* Editorial topic index */
 .brand-home__category-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; margin: 0; padding: 0; list-style: none; }
 .brand-home__category-list li { min-width: 0; margin: 0; border-bottom: 1px solid #e8e3f0; }
 .brand-home__category-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 2px; background: transparent; border: 0; border-radius: 0; color: #302e3c; font-size: 15px; font-weight: 600; transition: color .2s ease; }
@@ -42,8 +51,10 @@ layout: default
 .brand-home__category-arrow { flex-shrink: 0; color: #a79db8; font-size: 16px; transition: transform .2s ease; }
 .brand-home__category-list a:hover, .brand-home__category-list a:focus-visible { color: #7965bd; }
 .brand-home__category-list a:hover .brand-home__category-arrow, .brand-home__category-list a:focus-visible .brand-home__category-arrow { color: #7965bd; transform: translate(2px, -2px); }
+
 .brand-home__random { margin-top: 20px; padding: 0; border: 0; background: none; color: #7965bd; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
 .brand-home__random:hover { text-decoration: underline; }
+
 /* Connect section */
 .brand-home__connect { padding-top: 42px; padding-bottom: 48px; }
 .brand-home__connect h2 { margin: 0 0 16px; font-size: clamp(23px, 4vw, 30px); line-height: 1.45; letter-spacing: -.035em; }
@@ -51,104 +62,351 @@ layout: default
 .brand-home__connect-link { display: inline-block; padding: 11px 18px; border: 1px solid #e8e3f0; background: #faf9ff; color: #6653a8 !important; font-size: 14px; font-weight: 650; }
 .brand-home__connect-link:hover { background: #f4f0fc; }
 .brand-home__empty { color: #8a8494; font-size: 14px; line-height: 1.8; }
-@media (max-width: 700px) { .brand-home__featured .brand-home__post-list { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .brand-home__category-list { grid-template-columns: 1fr; } .brand-home__post-list { grid-template-columns: 1fr; } .brand-home__hero { padding-top: 16px; } .brand-home__activities { grid-template-columns: 1fr; } .brand-home__activity { min-height: 0; } .brand-home__section-head { align-items: flex-start; flex-direction: column; gap: 5px; } }
-@media (prefers-reduced-motion: reduce) { .brand-home__activity, .brand-home__post-list li, .brand-home__category-list a, .brand-home__category-arrow { transition: none; } .brand-home__activity:hover, .brand-home__post-list li:hover { transform: none; } }
+
+@media (max-width: 700px) {
+  .brand-home__featured .brand-home__post-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-home__category-list { grid-template-columns: 1fr; }
+  .brand-home__post-list { grid-template-columns: 1fr; }
+  .brand-home__hero { padding-top: 16px; }
+  .brand-home__activities { grid-template-columns: 1fr; }
+  .brand-home__activity { min-height: 0; }
+  .brand-home__section-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-home__activity,
+  .brand-home__post-list li,
+  .brand-home__category-list a,
+  .brand-home__category-arrow {
+    transition: none;
+  }
+
+  .brand-home__activity:hover,
+  .brand-home__post-list li:hover {
+    transform: none;
+  }
+}
 </style>
 
-<main class="brand-home">
+<div class="brand-home">
+
+  <!-- Hero -->
   <header class="brand-home__hero">
-    <span class="brand-home__eyebrow">Software · Humanities · Creative Ventures</span>
-    <h2>기술을 탐구하고<br>이야기와 세계를 만듭니다</h2>
-    <p>인지니어스는 개발, 디지털 인문학 연구, 콘텐츠 플랫폼과 오리지널 IP를 만들어갑니다. 그 과정에서 배우고 실험하고 생각한 것들을 기록합니다.</p>
+
+    <span class="brand-home__eyebrow">
+      Software · Humanities · Creative Ventures
+    </span>
+
+    <h1>
+      기술을 탐구하고<br>
+      이야기와 세계를 만듭니다
+    </h1>
+
+    <p>
+      인지니어스는 개발, 디지털 인문학 연구, 콘텐츠 플랫폼과 오리지널 IP를 만들어갑니다.
+      그 과정에서 배우고 실험하고 생각한 것들을 기록합니다.
+    </p>
+
     <div class="brand-home__hero-links">
       <a href="{{ '/about/' | relative_url }}">About</a>
-      <a href="https://worldplay.kr" target="_blank" rel="noopener noreferrer">Worldplay ↗</a>
+
+      <a href="https://worldplay.kr"
+         target="_blank"
+         rel="noopener noreferrer">Worldplay ↗</a>
+
       <a href="{{ '/connect/' | relative_url }}">Connect ↗</a>
     </div>
+
   </header>
 
+  <!-- Featured Writing -->
   {% assign featured_posts = site.posts | where: 'featured', true %}
-  <section class="brand-home__section brand-home__featured" aria-labelledby="featured-title">
-    <div class="brand-home__section-head"><h2 id="featured-title">Featured Writing</h2><span class="brand-home__hint">먼저 읽어보면 좋은 글</span></div>
+
+  {% if featured_posts.size == 0 %}
+    {% assign featured_posts = site.posts %}
+  {% endif %}
+
+  <section class="brand-home__section brand-home__featured"
+           aria-labelledby="featured-title">
+
+    <div class="brand-home__section-head">
+      <h2 id="featured-title">Featured Writing</h2>
+      <span class="brand-home__hint">먼저 읽어보면 좋은 글</span>
+    </div>
+
     <ul class="brand-home__post-list">
-      {% if featured_posts.size > 0 %}
-        {% for post in featured_posts limit: 3 %}
-          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><div class="brand-home__post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if site.author %}<span class="brand-home__author">{{ site.author | escape }}</span>{% endif %}{% for category in post.categories limit: 1 %}<span>{{ category }}</span>{% endfor %}</div><p class="brand-home__post-excerpt">{% if post.description %}{{ post.description | strip_html | escape }}{% else %}{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 135 | escape }}{% endif %}</p></li>
-        {% endfor %}
-      {% else %}
-        {% for post in site.posts limit: 3 %}
-          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><div class="brand-home__post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if site.author %}<span class="brand-home__author">{{ site.author | escape }}</span>{% endif %}{% for category in post.categories limit: 1 %}<span>{{ category }}</span>{% endfor %}</div><p class="brand-home__post-excerpt">{% if post.description %}{{ post.description | strip_html | escape }}{% else %}{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 135 | escape }}{% endif %}</p></li>
-        {% endfor %}
-      {% endif %}
+
+      {% for post in featured_posts limit: 3 %}
+
+        <li>
+
+          <h3 class="brand-home__post-title">
+            <a href="{{ post.url | relative_url | escape }}">
+              {{ post.title | escape }}
+            </a>
+          </h3>
+
+          <div class="brand-home__post-meta">
+
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: '%Y.%m.%d' }}
+            </time>
+
+            {% assign post_author = post.author | default: site.author %}
+
+            {% if post_author %}
+              <span class="brand-home__author">
+                {{ post_author | escape }}
+              </span>
+            {% endif %}
+
+            {% for category in post.categories limit: 1 %}
+              <span>{{ category | escape }}</span>
+            {% endfor %}
+
+          </div>
+
+          <p class="brand-home__post-excerpt">
+
+            {% if post.description %}
+              {{ post.description | strip_html | escape }}
+            {% else %}
+              {{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 135 | escape }}
+            {% endif %}
+
+          </p>
+
+        </li>
+
+      {% endfor %}
+
     </ul>
+
   </section>
 
-  <section class="brand-home__section" aria-labelledby="activities-title">
-    <div class="brand-home__section-head"><h2 id="activities-title">What We Build</h2><span class="brand-home__hint">만들고 탐구하는 것들</span></div>
+  <!-- What We Build -->
+  <section class="brand-home__section"
+           aria-labelledby="activities-title">
+
+    <div class="brand-home__section-head">
+      <h2 id="activities-title">What We Build</h2>
+      <span class="brand-home__hint">만들고 탐구하는 것들</span>
+    </div>
+
     <div class="brand-home__activities">
+
       {% assign dev_page = site.pages | where: 'title', 'Development' | first %}
       {% assign dh_page = site.pages | where: 'title', 'Digital Humanitas' | first %}
       {% assign projects_page = site.pages | where: 'title', 'Projects' | first %}
       {% assign ip_page = site.pages | where: 'title', 'Original IP' | first %}
-      <a class="brand-home__activity" href="{% if dev_page %}{{ dev_page.url | relative_url }}{% elsif projects_page %}{{ projects_page.url | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}"><strong>Development</strong><span>코드, 기술 실험, 문제 해결과 개발 기록</span></a>
-      <a class="brand-home__activity" href="{% if dh_page %}{{ dh_page.url | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}"><strong>Digital Humanitas</strong><span>디지털 인문학과 기술·인문학의 접점</span></a>
-      <a class="brand-home__activity" href="https://worldplay.kr" target="_blank" rel="noopener noreferrer"><strong>Worldplay ↗</strong><span>콘텐츠 플랫폼의 기획, 개발과 운영</span></a>
-      <a class="brand-home__activity" href="{% if ip_page %}{{ ip_page.url | relative_url }}{% else %}{{ '/original-ip/' | relative_url }}{% endif %}"><strong>Original IP</strong><span>Blankscene과 창작 프로젝트</span></a>
+
+      {% assign development_url = dev_page.url | default: projects_page.url | default: '/projects/' %}
+      {% assign dh_url = dh_page.url | default: '/dh/' %}
+      {% assign ip_url = ip_page.url | default: '/ip/' %}
+
+      <a class="brand-home__activity"
+         href="{{ development_url | relative_url | escape }}">
+        <strong>Development</strong>
+        <span>코드, 기술 실험, 문제 해결과 개발 기록</span>
+      </a>
+
+      <a class="brand-home__activity"
+         href="{{ dh_url | relative_url | escape }}">
+        <strong>Digital Humanitas</strong>
+        <span>디지털 인문학과 기술·인문학의 접점</span>
+      </a>
+
+      <a class="brand-home__activity"
+         href="https://worldplay.kr"
+         target="_blank"
+         rel="noopener noreferrer">
+        <strong>Worldplay ↗</strong>
+        <span>콘텐츠 플랫폼의 기획, 개발과 운영</span>
+      </a>
+
+      <a class="brand-home__activity"
+         href="{{ ip_url | relative_url | escape }}">
+        <strong>Original IP</strong>
+        <span>Blankscene과 창작 프로젝트</span>
+      </a>
+
     </div>
+
   </section>
 
-  <section class="brand-home__section" aria-labelledby="latest-title">
-    <div class="brand-home__section-head"><h2 id="latest-title">Recent Posts</h2><span class="brand-home__hint">최근 기록 8개</span></div>
+  <!-- Recent Posts -->
+  <section class="brand-home__section"
+           aria-labelledby="latest-title">
+
+    <div class="brand-home__section-head">
+      <h2 id="latest-title">Recent Posts</h2>
+      <span class="brand-home__hint">최근 기록 8개</span>
+    </div>
+
     <ul class="brand-home__post-list">
+
       {% for post in site.posts limit: 8 %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><div class="brand-home__post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if site.author %}<span class="brand-home__author">{{ site.author | escape }}</span>{% endif %}{% for category in post.categories limit: 1 %}<span>{{ category }}</span>{% endfor %}</div><p class="brand-home__post-excerpt">{% if post.description %}{{ post.description | strip_html | escape }}{% else %}{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 135 | escape }}{% endif %}</p></li>
-      {% endfor %}
-    </ul>
-  </section>
 
-  <section class="brand-home__section" aria-labelledby="categories-title">
-    <div class="brand-home__section-head"><h2 id="categories-title">Explore Topics</h2><span class="brand-home__hint">주제별로 둘러보기</span></div>
-    <ul class="brand-home__category-list">
-      {% assign pages_list = site.pages %}
-      {% for node in pages_list %}
-        {% if node.title != null and node.layout == 'category' %}
-          {% assign category_key = node.category_key | default: node.title %}
-          {% assign post_count = 0 %}
-          {% for post in site.posts %}
-            {% if post.categories contains category_key %}
-              {% assign post_count = post_count | plus: 1 %}
-            {% endif %}
-          {% endfor %}
-          <li>
-            <a href="{{ node.url | relative_url }}">
-              <span class="brand-home__category-name">{{ node.title | escape }}<span class="brand-home__category-count">({{ post_count }})</span></span>
-              <span class="brand-home__category-arrow" aria-hidden="true">↗</span>
+        <li>
+
+          <h3 class="brand-home__post-title">
+            <a href="{{ post.url | relative_url | escape }}">
+              {{ post.title | escape }}
             </a>
-          </li>
-        {% endif %}
+          </h3>
+
+          <div class="brand-home__post-meta">
+
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: '%Y.%m.%d' }}
+            </time>
+
+            {% assign post_author = post.author | default: site.author %}
+
+            {% if post_author %}
+              <span class="brand-home__author">
+                {{ post_author | escape }}
+              </span>
+            {% endif %}
+
+            {% for category in post.categories limit: 1 %}
+              <span>{{ category | escape }}</span>
+            {% endfor %}
+
+          </div>
+
+          <p class="brand-home__post-excerpt">
+
+            {% if post.description %}
+              {{ post.description | strip_html | escape }}
+            {% else %}
+              {{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 135 | escape }}
+            {% endif %}
+
+          </p>
+
+        </li>
+
       {% endfor %}
+
     </ul>
-    <button id="random-post-btn" class="brand-home__random" type="button">🎲 랜덤 글 읽기</button>
+
+    <div class="brand-home__archive">
+      <a href="{{ '/archive/' | relative_url }}">
+        전체 게시글 보기 ({{ site.posts.size }}) ↗
+      </a>
+    </div>
+
   </section>
 
-  <section class="brand-home__section brand-home__connect" aria-labelledby="connect-title">
-    <span class="brand-home__eyebrow">Connect with us</span>
-    <h2 id="connect-title">흥미로운 일을 만드는 사람들과<br>연결되고 싶습니다.</h2>
-    <p>인지니어스는 기술, 창작, 비즈니스의 가능성을 탐구하는 스타트업입니다. 서로의 생각과 경험을 나누고 새로운 협업의 가능성을 열어두고 있습니다.</p>
-    <a class="brand-home__connect-link" href="{{ '/connect/' | relative_url }}">Get in Touch ↗</a>
-  </section>
-</main>
+  <!-- Explore Topics -->
+  <section class="brand-home__section"
+           aria-labelledby="categories-title">
 
+    <div class="brand-home__section-head">
+      <h2 id="categories-title">Explore Topics</h2>
+      <span class="brand-home__hint">주제별로 둘러보기</span>
+    </div>
+
+    <ul class="brand-home__category-list">
+
+      {% for node in site.pages %}
+
+        {% if node.title != null and node.layout == 'category' %}
+
+          {% assign category_key = node.category_key | default: node.category | default: node.title %}
+          {% assign category_posts = site.categories[category_key] %}
+          {% assign post_count = category_posts.size | default: 0 %}
+
+          <li>
+
+            <a href="{{ node.url | relative_url | escape }}">
+
+              <span class="brand-home__category-name">
+                {{ node.title | escape }}
+                <span class="brand-home__category-count">
+                  ({{ post_count }})
+                </span>
+              </span>
+
+              <span class="brand-home__category-arrow"
+                    aria-hidden="true">↗</span>
+
+            </a>
+
+          </li>
+
+        {% endif %}
+
+      {% endfor %}
+
+    </ul>
+
+    <button id="random-post-btn"
+            class="brand-home__random"
+            type="button">
+      🎲 랜덤 글 읽기
+    </button>
+
+  </section>
+
+  <!-- Connect -->
+  <section class="brand-home__section brand-home__connect"
+           aria-labelledby="connect-title">
+
+    <span class="brand-home__eyebrow">
+      Connect with us
+    </span>
+
+    <h2 id="connect-title">
+      흥미로운 일을 만드는 사람들과<br>
+      연결되고 싶습니다.
+    </h2>
+
+    <p>
+      인지니어스는 기술, 창작, 비즈니스의 가능성을 탐구하는 스타트업입니다.
+      서로의 생각과 경험을 나누고 새로운 협업의 가능성을 열어두고 있습니다.
+    </p>
+
+    <a class="brand-home__connect-link"
+       href="{{ '/connect/' | relative_url }}">
+      Get in Touch ↗
+    </a>
+
+  </section>
+
+</div>
+
+<!-- Random Post -->
 <script src="{{ '/random.js' | relative_url }}"></script>
+
 <script>
 (function () {
   var button = document.getElementById('random-post-btn');
+
   if (!button) return;
+
   button.addEventListener('click', function () {
-    if (typeof randomPosts === 'undefined' || !Array.isArray(randomPosts) || randomPosts.length === 0) return;
-    var url = randomPosts[Math.floor(Math.random() * randomPosts.length)];
-    if (typeof url === 'string' && url.length > 0) window.location.href = url;
+
+    if (
+      typeof randomPosts === 'undefined' ||
+      !Array.isArray(randomPosts) ||
+      randomPosts.length === 0
+    ) return;
+
+    var url = randomPosts[
+      Math.floor(Math.random() * randomPosts.length)
+    ];
+
+    if (typeof url === 'string' && url.length > 0) {
+      window.location.href = url;
+    }
+
   });
 })();
 </script>
