@@ -1,4 +1,5 @@
 <head>
+
   <!-- Basic Metadata -->
   {% include meta.html %}
 
@@ -7,6 +8,11 @@
 
   <!-- SEO Metadata & Structured Data -->
   {% seo %}
+
+  <!-- Search Engine Indexing Policy -->
+  {% if page.noindex == true %}
+    <meta name="robots" content="noindex, follow">
+  {% endif %}
 
   <!-- Fonts -->
   {% include fonts.html %}
@@ -26,9 +32,11 @@
   <script src="{{ '/ie/redirect-ie.js' | relative_url }}"></script>
 
   <!-- Google AdSense -->
-  <meta name="google-adsense-account" content="ca-pub-9079955274402792">
+  <meta name="google-adsense-account"
+        content="ca-pub-9079955274402792">
 
   <script async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9079955274402792"
           crossorigin="anonymous"></script>
+
 </head>
