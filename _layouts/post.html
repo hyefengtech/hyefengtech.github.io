@@ -487,9 +487,63 @@ layout: default
       transition: none;
     }
   }
+
+  /* Breadcrumbs and related posts */
+  .creative-post__breadcrumb { margin: 0 0 20px; font-size: 12px; color: var(--post-muted); }
+  .creative-post__breadcrumb ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .creative-post__breadcrumb li + li::before { content: "/"; margin-right: 6px; color: var(--post-muted); }
+  .creative-post__breadcrumb a, .creative-post__related a { color: var(--post-accent); text-decoration: none; }
+  .creative-post__breadcrumb a:hover, .creative-post__related a:hover { text-decoration: underline; }
+  .creative-post__related { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--post-line); }
+  .creative-post__related h2 { font-size: 20px; color: var(--post-ink); }
+  .creative-post__related ul { padding-left: 20px; }
+  .creative-post__related li { margin: 10px 0; overflow-wrap: anywhere; }
+
 </style>
 
+{% assign primary_category = page.categories | first %}
+{% assign category_page = nil %}
+{% if primary_category %}
+  {% for node in site.pages %}
+    {% if node.layout == 'category' %}
+      {% assign node_key = node.category_key | default: node.category | default: node.title %}
+      {% if node_key == primary_category %}
+        {% assign category_page = node %}
+        {% break %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% assign post_author = page.author.name | default: page.author | default: site.author.name | default: site.author %}
+
 <article class="post creative-post">
+  <nav class="creative-post__breadcrumb" aria-label="현재 위치">
+    <ol>
+      <li><a href="{{ '/' | relative_url }}">홈</a></li>
+      {% if category_page %}
+        <li><a href="{{ category_page.url | relative_url | escape }}">{{ category_page.title | escape }}</a></li>
+      {% else %}
+        <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
+      {% endif %}
+      <li aria-current="page">{{ page.title | escape }}</li>
+    </ol>
+  </nav>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "홈", "item": {{ '/' | absolute_url | jsonify }}},
+      {% if category_page %}
+      {"@type": "ListItem", "position": 2, "name": {{ category_page.title | jsonify }}, "item": {{ category_page.url | absolute_url | jsonify }}},
+      {% else %}
+      {"@type": "ListItem", "position": 2, "name": "Archive", "item": {{ '/archive/' | absolute_url | jsonify }}},
+      {% endif %}
+      {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}}
+    ]
+  }
+  </script>
 
   <header class="creative-post__header">
     <p class="creative-post__eyebrow">Notes / Devlog</p>
@@ -501,10 +555,14 @@ layout: default
     <div class="creative-post__meta">
       <time
         class="creative-post__date"
-        datetime="{{ page.date | date: '%Y-%m-%d' }}"
+        datetime="{{ page.date | date_to_xmlschema }}"
       >
         {{ page.date | date: '%Y.%m.%d' }}
       </time>
+
+      {% if post_author %}
+        <span class="creative-post__date">{{ post_author | escape }}</span>
+      {% endif %}
 
       {% if page.tags and page.tags.size > 0 %}
       <ul class="creative-post__tags" aria-label="태그">
@@ -568,6 +626,25 @@ layout: default
   </nav>
   {% endif %}
 
+  {% if primary_category %}
+    {% assign related_count = 0 %}
+    {% capture related_items %}
+      {% for related in site.categories[primary_category] %}
+        {% unless related.url == page.url %}
+          <li><a href="{{ related.url | relative_url | escape }}">{{ related.title | escape }}</a></li>
+          {% assign related_count = related_count | plus: 1 %}
+          {% if related_count >= 3 %}{% break %}{% endif %}
+        {% endunless %}
+      {% endfor %}
+    {% endcapture %}
+    {% if related_count > 0 %}
+      <section class="creative-post__related" aria-labelledby="related-posts-title">
+        <h2 id="related-posts-title">관련 게시글</h2>
+        <ul>{{ related_items }}</ul>
+      </section>
+    {% endif %}
+  {% endif %}
+
   <div class="creative-post__comments">
     {% include disqus.html %}
   </div>
@@ -580,6 +657,14 @@ layout: default
 
   var post = document.querySelector('.creative-post');
   if (!post) return;
+
+  // 게시글 내부 복사 및 우클릭 제한
+  // 이전에 요청한 복사 방지 기능 유지
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (type) {
+    post.addEventListener(type, function (event) {
+      event.preventDefault();
+    });
+  });
 
   var entry = post.querySelector('.creative-post__entry');
   var toc = post.querySelector('.creative-post__toc');
@@ -716,12 +801,6 @@ layout: default
 
   updateActiveHeading();
 
-  // 게시글 내부 복사 및 우클릭 제한
-  // 이전에 요청한 복사 방지 기능 유지
-  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (type) {
-    post.addEventListener(type, function (event) {
-      event.preventDefault();
-    });
-  });
+
 })();
 </script>
