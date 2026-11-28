@@ -4,6 +4,8 @@ title: 기술블로그를 엽니다
 categories: [Journal]
 tags: [Essay]
 featured: true
+redirect_from:
+  - /기술블로그-시작하면서/
 ---
 
 
