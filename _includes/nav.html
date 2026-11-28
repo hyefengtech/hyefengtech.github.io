@@ -1,25 +1,42 @@
 <div class="wrapper-masthead">
   <div class="container">
     <header class="masthead clearfix">
+
       {% if site.avatar %}
         <a href="{{ '/' | relative_url }}" class="site-avatar">
-          <img src="{{ site.avatar | relative_url }}" alt="{{ site.name | escape }}" />
+          <img
+            src="{{ site.avatar | relative_url }}"
+            alt="{{ site.name | escape }}"
+          />
         </a>
       {% endif %}
 
       <div class="site-info">
-        <h1 class="site-name"><a href="{{ '/' | relative_url }}">{{ site.name }}</a></h1>
-        <p class="site-description">{{ site.description }}</p>
+        <div class="site-name">
+          <a href="{{ '/' | relative_url }}">
+            {{ site.name | escape }}
+          </a>
+        </div>
+
+        <p class="site-description">
+          {{ site.description | escape }}
+        </p>
       </div>
 
-      <nav>
+      <nav aria-label="주 메뉴">
         {% for nav in site.navigation %}
           {% if nav.url contains 'http://' or nav.url contains 'https://' %}
-            <a href="{{ nav.url }}">{{ nav.name }}</a>
+            <a href="{{ nav.url | escape }}">
+              {{ nav.name | escape }}
+            </a>
           {% else %}
-            <a href="{{ nav.url | relative_url }}">{{ nav.name }}</a>
+            <a href="{{ nav.url | relative_url | escape }}">
+              {{ nav.name | escape }}
+            </a>
           {% endif %}
         {% endfor %}
       </nav>
+
     </header>
   </div>
+</div>
