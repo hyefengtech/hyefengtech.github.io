@@ -2,6 +2,8 @@
 layout: page
 title: Search
 permalink: /search/
+sitemap: false
+noindex: true
 ---
 
 <style>
