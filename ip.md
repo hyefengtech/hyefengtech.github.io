@@ -2,6 +2,7 @@
 layout: page
 title: Original IP
 permalink: /ip/
+description: "BLANKSCENE을 비롯한 인지니어스의 오리지널 IP, 이야기와 세계관, 창작 프로젝트를 소개합니다."
 ---
 
 <style>
