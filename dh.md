@@ -2,6 +2,7 @@
 layout: page
 title: DH Lab
 permalink: /dh/
+description: "디지털 인문학과 소프트웨어 기술의 접점을 탐구하는 인지니어스의 연구 및 실험 기록입니다."
 ---
 
 디지털 기술과 인문학적 탐구가 만나는 실험 공간입니다.
