@@ -2,8 +2,10 @@
 layout: default
 ---
 
-{% assign category = page.category | default: page.title %}
-{% assign category_posts = site.categories[category] %}
+{% assign category_key = page.category_key | default: page.category | default: page.title %}
+{% assign category_title = page.title | default: category_key %}
+{% assign category_posts = site.categories[category_key] %}
+{% assign post_count = category_posts.size | default: 0 %}
 
 <style>
 /* Category page — soft experimental */
@@ -33,6 +35,13 @@ layout: default
   line-height: 1.25;
   letter-spacing: -.045em;
   overflow-wrap: anywhere;
+}
+
+.category-page__description {
+  margin: 12px 0;
+  color: #625d70;
+  font-size: 15px;
+  line-height: 1.85;
 }
 
 .category-page__count {
@@ -78,9 +87,40 @@ layout: default
   font-size: 13px;
 }
 
+.category-page__excerpt {
+  margin: 8px 0 0;
+  color: #716c7d;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
 .category-page__empty {
   color: #858092;
   font-size: 15px;
+}
+
+.category-page__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.category-page__navigation a {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #e8e3f0;
+  background: #faf9ff;
+  color: #6653a8;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.category-page__navigation a:hover,
+.category-page__navigation a:focus-visible {
+  background: #f4f0fc;
 }
 
 @media (max-width: 580px) {
@@ -104,45 +144,95 @@ layout: default
 }
 </style>
 
-<section class="category-page" aria-labelledby="category-title">
+<section class="category-page"
+         aria-labelledby="category-title">
 
+  <!-- Category Header -->
   <header class="category-page__header">
-    <span class="category-page__eyebrow">CATEGORY</span>
 
-    <h1 id="category-title" class="category-page__title">
-      {{ category | default: "Category" | escape }}
+    <span class="category-page__eyebrow">
+      CATEGORY
+    </span>
+
+    <h1 id="category-title"
+        class="category-page__title">
+      {{ category_title | default: "Category" | escape }}
     </h1>
 
+    {% if page.description and page.description != "" %}
+      <p class="category-page__description">
+        {{ page.description | strip_html | escape }}
+      </p>
+    {% endif %}
+
     <p class="category-page__count">
-      {{ category_posts.size }}개의 기록
+      {{ post_count }}개의 기록
     </p>
+
   </header>
 
-  {% if category_posts.size > 0 %}
+  <!-- Optional Category Introduction -->
+  {% assign category_content = content | strip %}
+
+  {% if category_content != "" %}
+    <div class="category-page__description">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  <!-- Category Posts -->
+  {% if post_count > 0 %}
+
     <ul class="category-page__posts">
+
       {% for post in category_posts %}
+
         <li class="category-page__item">
-          <a
-            class="category-page__link"
-            href="{{ post.url | relative_url }}"
-          >
+
+          <a class="category-page__link"
+             href="{{ post.url | relative_url | escape }}">
             {{ post.title | escape }}
           </a>
 
-          <time
-            class="category-page__date"
-            datetime="{{ post.date | date: '%Y-%m-%d' }}"
-          >
+          <time class="category-page__date"
+                datetime="{{ post.date | date_to_xmlschema }}">
             {{ post.date | date: '%Y.%m.%d' }}
           </time>
+
+          {% assign post_summary = post.description | default: post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 160 %}
+
+          {% if post_summary != "" %}
+            <p class="category-page__excerpt">
+              {{ post_summary | escape }}
+            </p>
+          {% endif %}
+
         </li>
+
       {% endfor %}
+
     </ul>
+
   {% else %}
+
     <p class="category-page__empty">
       아직 이 카테고리에 등록된 글이 없어요.
     </p>
+
   {% endif %}
+
+  <!-- Internal Navigation -->
+  <div class="category-page__navigation">
+
+    <a href="{{ '/' | relative_url }}">
+      전체 카테고리 보기 ↗
+    </a>
+
+    <a href="{{ '/archive/' | relative_url }}">
+      전체 게시글 보기 ↗
+    </a>
+
+  </div>
 
 </section>
 
