@@ -12,7 +12,7 @@ footer-links:
   rss: true
 
 disqus:
-google_analytics:
+google_analytics: "G-EF74X5ZT1D"
 
 navigation:
   - name: Categories
