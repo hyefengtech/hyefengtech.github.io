@@ -2,6 +2,7 @@
 layout: page
 title: About
 permalink: /about/
+description: "인지니어스의 소개와 비전. 인문과 기술, 상상력을 연결하며 콘텐츠와 IP의 새로운 가능성을 탐구합니다."
 ---
 
 <style>
