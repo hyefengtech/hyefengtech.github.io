@@ -2,6 +2,7 @@
 layout: tags
 title: Tags
 permalink: /tags/
+description: "인지니어스 기술블로그의 개발, 연구, 콘텐츠 및 프로젝트 기록을 태그별로 탐색할 수 있습니다."
 ---
 
 
